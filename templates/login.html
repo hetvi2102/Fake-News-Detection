@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* =========================
+           BODY / BACKGROUND
+        ========================= */
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 85% 10%,
+                    rgba(125, 30, 220, 0.35),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 10% 90%,
+                    rgba(190, 20, 255, 0.25),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #050b20,
+                    #111536 50%,
+                    #160b35
+                );
+        }
+
+
+        /* =========================
+           BACKGROUND GLOW
+        ========================= */
+
+        body::before {
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+            height: 280px;
+
+            top: -100px;
+            right: -80px;
+
+            border-radius: 50%;
+
+            background: rgba(154, 46, 255, 0.18);
+
+            filter: blur(40px);
+        }
+
+
+        body::after {
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            bottom: -120px;
+            left: -80px;
+
+            border-radius: 50%;
+
+            background: rgba(190, 30, 255, 0.16);
+
+            filter: blur(40px);
+        }
+
+
+        /* =========================
+           LOGIN CARD
+        ========================= */
+
+        .login-container {
+
+            position: relative;
+            z-index: 2;
+
+            width: 850px;
+            min-height: 500px;
+
+            display: flex;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            background: rgba(18, 24, 51, 0.85);
+
+            border: 1px solid rgba(168, 76, 255, 0.65);
+
+            box-shadow:
+                0 0 35px rgba(119, 40, 255, 0.25),
+                0 20px 60px rgba(0, 0, 0, 0.35);
+
+            backdrop-filter: blur(15px);
+        }
+
+
+        /* =========================
+           LEFT PANEL
+        ========================= */
+
+        .welcome-panel {
+
+            width: 50%;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 45px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #7b18d8,
+                    #4d3de5 55%,
+                    #218cff
+                );
+        }
+
+
+        .welcome-content h1 {
+
+            font-size: 42px;
+
+            margin-bottom: 15px;
+
+            color: white;
+        }
+
+
+        .welcome-content p {
+
+            font-size: 16px;
+
+            line-height: 1.6;
+
+            color: rgba(255,255,255,0.9);
+        }
+
+
+        .rocket {
+
+            font-size: 22px;
+        }
+
+
+        /* =========================
+           RIGHT LOGIN PANEL
+        ========================= */
+
+        .login-panel {
+
+            width: 50%;
+
+            padding: 55px 48px;
+
+            background: rgba(10, 16, 38, 0.88);
+
+            color: white;
+        }
+
+
+        .login-panel h2 {
+
+            font-size: 32px;
+
+            margin-bottom: 25px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #c03cff,
+                    #8d5cff,
+                    #4ca8ff
+                );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        /* =========================
+           ERROR
+        ========================= */
+
+        .error {
+
+            color: #ff6b9d;
+
+            background: rgba(255, 60, 120, 0.08);
+
+            border: 1px solid rgba(255, 60, 120, 0.25);
+
+            border-radius: 8px;
+
+            padding: 10px;
+
+            margin-bottom: 18px;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           INPUT BOX
+        ========================= */
+
+        .input-box {
+
+            position: relative;
+
+            margin-bottom: 18px;
+        }
+
+
+        .input-box i {
+
+            position: absolute;
+
+            left: 16px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #8f99b5;
+
+            font-size: 16px;
+
+            z-index: 2;
+        }
+
+
+        .input-box input {
+
+            width: 100%;
+
+            padding: 15px 15px 15px 46px;
+
+            border-radius: 10px;
+
+            border: 1px solid #38415f;
+
+            outline: none;
+
+            background: rgba(7, 13, 32, 0.75);
+
+            color: white;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .input-box input::placeholder {
+
+            color: #727b98;
+        }
+
+
+        .input-box input:focus {
+
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 0 0 2px rgba(139, 92, 246, 0.12),
+                0 0 15px rgba(139, 92, 246, 0.18);
+        }
+
+
+        /* =========================
+           LOGIN BUTTON
+        ========================= */
+
+        button[type="submit"] {
+
+            padding: 13px 25px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #b12cff,
+                    #754cff,
+                    #258fff
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 25px rgba(112, 48, 255, 0.30);
+
+            transition: 0.3s;
+        }
+
+
+        button[type="submit"]:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 30px rgba(112, 48, 255, 0.50);
+        }
+
+
+        button[type="submit"]:active {
+
+            transform: translateY(0);
+        }
+
+
+        /* =========================
+           LINKS
+        ========================= */
+
+        .links {
+
+            margin-top: 22px;
+        }
+
+
+        .links a {
+
+            color: #579cff;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            transition: 0.3s;
+        }
+
+
+        .links a:hover {
+
+            color: #b66cff;
+
+            text-decoration: none;
+        }
+
+
+        /* =========================
+           SECURITY MESSAGE
+        ========================= */
+
+        .security-message {
+
+            margin-top: 25px;
+
+            color: #8f99b5;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           HIDDEN DUMMY FIELDS
+        ========================= */
+
+        .dummy-fields {
+            display: none;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .login-container {
+
+                width: 90%;
+
+                flex-direction: column;
+            }
+
+
+            .welcome-panel,
+            .login-panel {
+
+                width: 100%;
+            }
+
+
+            .welcome-panel {
+
+                min-height: 220px;
+
+                padding: 30px;
+            }
+
+
+            .welcome-content h1 {
+
+                font-size: 32px;
+            }
+
+
+            .login-panel {
+
+                padding: 35px 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+
+    <!-- =========================
+         LEFT WELCOME PANEL
+    ========================= -->
+
+    <div class="welcome-panel">
+
+        <div class="welcome-content">
+
+            <h1>
+                Welcome Back!
+            </h1>
+
+            <p>
+                Login to continue your journey with us
+                <span class="rocket">🚀</span>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         RIGHT LOGIN PANEL
+    ========================= -->
+
+    <div class="login-panel">
+
+        <h2>
+            Login
+        </h2>
+
+
+        <!-- Error -->
+
+        {% if error %}
+
+        <p class="error">
+            {{ error }}
+        </p>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+
+            <!-- Hidden dummy fields -->
+
+            <div class="dummy-fields">
+
+                <input type="text">
+
+                <input type="password">
+
+            </div>
+
+
+            <!-- Username -->
+
+            <div class="input-box">
+
+                <i class="fa fa-user"></i>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Username"
+                    autocomplete="off"
+                    spellcheck="false"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="input-box">
+
+                <i class="fa fa-lock"></i>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Login -->
+
+            <button type="submit">
+                Login
+            </button>
+
+
+        </form>
+
+
+        <!-- Links -->
+
+        <div class="links">
+
+            <a href="/forgot_password">
+                Forgot Password?
+            </a>
+
+            <br>
+
+            <a href="/register">
+                Create Account
+            </a>
+
+        </div>
+
+
+        <!-- Security -->
+
+        <div class="security-message">
+            🛡️ &nbsp; Your account information is protected
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

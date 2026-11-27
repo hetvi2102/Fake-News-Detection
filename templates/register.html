@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* =========================
+           BODY / BACKGROUND
+        ========================= */
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 85% 10%,
+                    rgba(125, 30, 220, 0.35),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 10% 90%,
+                    rgba(190, 20, 255, 0.25),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #050b20,
+                    #111536 50%,
+                    #160b35
+                );
+        }
+
+
+        /* =========================
+           BACKGROUND GLOW
+        ========================= */
+
+        body::before {
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            top: -100px;
+            right: -80px;
+
+            border-radius: 50%;
+
+            background: rgba(154, 46, 255, 0.18);
+
+            filter: blur(45px);
+        }
+
+
+        body::after {
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+            height: 280px;
+
+            bottom: -120px;
+            left: -80px;
+
+            border-radius: 50%;
+
+            background: rgba(190, 30, 255, 0.15);
+
+            filter: blur(45px);
+        }
+
+
+        /* =========================
+           FLOATING SHAPES
+        ========================= */
+
+        .shape {
+            position: absolute;
+
+            border-radius: 50%;
+
+            background: rgba(145, 80, 255, 0.10);
+
+            border: 1px solid rgba(175, 100, 255, 0.12);
+
+            animation: float 8s ease-in-out infinite;
+
+            z-index: 0;
+        }
+
+
+        .shape:nth-child(1) {
+            width: 130px;
+            height: 130px;
+
+            top: 8%;
+            left: 12%;
+        }
+
+
+        .shape:nth-child(2) {
+            width: 190px;
+            height: 190px;
+
+            bottom: 7%;
+            right: 12%;
+
+            animation-delay: 2s;
+        }
+
+
+        .shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+
+            top: 60%;
+            left: 72%;
+
+            animation-delay: 4s;
+        }
+
+
+        @keyframes float {
+
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           REGISTER BOX
+        ========================= */
+
+        .register-box {
+
+            position: relative;
+            z-index: 2;
+
+            width: 420px;
+
+            padding: 42px 45px;
+
+            border-radius: 20px;
+
+            background: rgba(18, 24, 51, 0.88);
+
+            border: 1px solid rgba(168, 76, 255, 0.60);
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 0 35px rgba(119, 40, 255, 0.25),
+                0 20px 60px rgba(0, 0, 0, 0.40);
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           TITLE
+        ========================= */
+
+        h2 {
+
+            margin-bottom: 28px;
+
+            font-size: 32px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #c03cff,
+                    #8d5cff,
+                    #4ca8ff
+                );
+
+                background-clip: text;
+            
+                -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        /* =========================
+           ERROR MESSAGE
+        ========================= */
+
+        .error {
+
+            color: #ff6b9d;
+
+            background: rgba(255, 60, 120, 0.08);
+
+            border: 1px solid rgba(255, 60, 120, 0.25);
+
+            border-radius: 8px;
+
+            padding: 10px;
+
+            margin-bottom: 18px;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           INPUT BOX
+        ========================= */
+
+        .input-box {
+
+            position: relative;
+
+            margin-bottom: 16px;
+        }
+
+
+        .input-box i {
+
+            position: absolute;
+
+            left: 16px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #8f99b5;
+
+            font-size: 16px;
+
+            z-index: 2;
+        }
+
+
+        .input-box input {
+
+            width: 100%;
+
+            padding: 14px 15px 14px 45px;
+
+            border-radius: 10px;
+
+            border: 1px solid #38415f;
+
+            outline: none;
+
+            background: rgba(7, 13, 32, 0.75);
+
+            color: white;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .input-box input::placeholder {
+
+            color: #727b98;
+        }
+
+
+        .input-box input:focus {
+
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 0 0 2px rgba(139, 92, 246, 0.12),
+                0 0 15px rgba(139, 92, 246, 0.18);
+        }
+
+
+        /* =========================
+           PASSWORD TOGGLE
+        ========================= */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 15px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #8f99b5;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .password-toggle:hover {
+
+            color: #b66cff;
+        }
+
+
+        /* =========================
+           REGISTER BUTTON
+        ========================= */
+
+        button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 8px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #b12cff,
+                    #754cff,
+                    #258fff
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 25px rgba(112, 48, 255, 0.30);
+
+            transition: 0.3s;
+        }
+
+
+        button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 30px rgba(112, 48, 255, 0.50);
+        }
+
+
+        button:active {
+
+            transform: translateY(0);
+        }
+
+
+        /* =========================
+           LOGIN LINK
+        ========================= */
+
+        .login-link {
+
+            margin-top: 20px;
+
+            font-size: 14px;
+
+            color: #8f99b5;
+        }
+
+
+        .login-link a {
+
+            color: #579cff;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+
+        .login-link a:hover {
+
+            color: #b66cff;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 500px) {
+
+            .register-box {
+
+                width: 90%;
+
+                padding: 35px 25px;
+            }
+
+            h2 {
+
+                font-size: 28px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- Floating background shapes -->
+
+<div class="shape"></div>
+<div class="shape"></div>
+<div class="shape"></div>
+
+
+<!-- =========================
+     REGISTER BOX
+========================= -->
+
+<div class="register-box">
+
+    <h2>
+        Create Account
+    </h2>
+
+
+    <!-- Error -->
+
+    {% if error %}
+
+    <p class="error">
+        {{ error }}
+    </p>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+
+        <!-- Username -->
+
+        <div class="input-box">
+
+            <i class="fa fa-user"></i>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                autocomplete="off"
+                required
+            >
+
+        </div>
+
+
+        <!-- Full Name -->
+
+        <div class="input-box">
+
+            <i class="fa fa-id-card"></i>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                autocomplete="off"
+                required
+            >
+
+        </div>
+
+
+        <!-- Email -->
+
+        <div class="input-box">
+
+            <i class="fa fa-envelope"></i>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                autocomplete="off"
+                required
+            >
+
+        </div>
+
+
+        <!-- Password -->
+
+        <div class="input-box">
+
+            <i class="fa fa-lock"></i>
+
+            <input
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Password"
+                autocomplete="new-password"
+                required
+            >
+
+            <span
+                class="password-toggle"
+                onclick="togglePassword('password', this)"
+            >
+                <i class="fa fa-eye"></i>
+            </span>
+
+        </div>
+
+
+        <!-- Confirm Password -->
+
+        <div class="input-box">
+
+            <i class="fa fa-lock"></i>
+
+            <input
+                type="password"
+                name="confirm_password"
+                id="confirm_password"
+                placeholder="Confirm Password"
+                autocomplete="new-password"
+                required
+            >
+
+            <span
+                class="password-toggle"
+                onclick="togglePassword('confirm_password', this)"
+            >
+                <i class="fa fa-eye"></i>
+            </span>
+
+        </div>
+
+
+        <!-- Register -->
+
+        <button type="submit">
+            Register
+        </button>
+
+
+    </form>
+
+
+    <!-- Login -->
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="/login">
+            Login
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+function togglePassword(id, element) {
+
+    const password = document.getElementById(id);
+
+    const icon = element.querySelector("i");
+
+
+    if (password.type === "password") {
+
+        password.type = "text";
+
+        icon.classList.remove("fa-eye");
+
+        icon.classList.add("fa-eye-slash");
+
+    } else {
+
+        password.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

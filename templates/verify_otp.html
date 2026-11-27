@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify OTP</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* =========================
+           BODY / BACKGROUND
+        ========================= */
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+            overflow: hidden;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 85% 10%,
+                    rgba(125, 30, 220, 0.35),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 10% 90%,
+                    rgba(190, 20, 255, 0.25),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #050b20,
+                    #111536 50%,
+                    #160b35
+                );
+        }
+
+
+        /* =========================
+           GLOWING BACKGROUND
+        ========================= */
+
+        body::before {
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            top: -100px;
+            right: -70px;
+
+            border-radius: 50%;
+
+            background: rgba(154, 46, 255, 0.18);
+
+            filter: blur(35px);
+        }
+
+
+        body::after {
+            content: "";
+
+            position: absolute;
+
+            width: 240px;
+            height: 240px;
+
+            bottom: -110px;
+            left: -70px;
+
+            border-radius: 50%;
+
+            background: rgba(190, 30, 255, 0.16);
+
+            filter: blur(35px);
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+
+            position: relative;
+            z-index: 2;
+
+            width: 420px;
+
+            padding: 42px;
+
+            border-radius: 22px;
+
+            text-align: center;
+
+            background: rgba(18, 24, 51, 0.82);
+
+            border: 1px solid rgba(168, 76, 255, 0.75);
+
+            box-shadow:
+                0 0 30px rgba(119, 40, 255, 0.20),
+                inset 0 0 30px rgba(255, 255, 255, 0.02);
+
+            backdrop-filter: blur(15px);
+        }
+
+
+        /* =========================
+           LOCK ICON
+        ========================= */
+
+        .lock-icon {
+
+            width: 70px;
+            height: 70px;
+
+            margin: 0 auto 20px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+
+            border: 1px solid #9d4edd;
+
+            background: rgba(120, 50, 220, 0.10);
+
+            box-shadow:
+                0 0 20px rgba(157, 78, 221, 0.35);
+
+            font-size: 31px;
+        }
+
+
+        /* =========================
+           HEADING
+        ========================= */
+
+        h2 {
+
+            font-size: 32px;
+
+            margin-bottom: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #c03cff,
+                    #8d5cff,
+                    #4ca8ff
+                );
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        /* =========================
+           SUBTITLE
+        ========================= */
+
+        .subtitle {
+
+            color: #aeb6d0;
+
+            font-size: 15px;
+
+            margin-bottom: 28px;
+        }
+
+
+        /* =========================
+           ERROR MESSAGE
+        ========================= */
+
+        .error {
+
+            color: #ff6b9d;
+
+            background: rgba(255, 60, 120, 0.08);
+
+            border: 1px solid rgba(255, 60, 120, 0.25);
+
+            border-radius: 8px;
+
+            padding: 10px;
+
+            margin-bottom: 15px;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           OTP INPUT
+        ========================= */
+
+        .input-box {
+
+            position: relative;
+
+            margin-bottom: 20px;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 15px 18px;
+
+            border-radius: 10px;
+
+            border: 1px solid #38415f;
+
+            outline: none;
+
+            background: rgba(7, 13, 32, 0.75);
+
+            color: white;
+
+            font-size: 18px;
+
+            letter-spacing: 4px;
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+
+        input::placeholder {
+
+            color: #727b98;
+
+            letter-spacing: 0;
+        }
+
+
+        input:focus {
+
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 0 0 2px rgba(139, 92, 246, 0.12),
+                0 0 15px rgba(139, 92, 246, 0.18);
+        }
+
+
+        /* =========================
+           VERIFY BUTTON
+        ========================= */
+
+        button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #b12cff,
+                    #754cff,
+                    #258fff
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 25px rgba(112, 48, 255, 0.30);
+
+            transition: 0.3s;
+        }
+
+
+        button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 30px rgba(112, 48, 255, 0.50);
+        }
+
+
+        button:active {
+
+            transform: translateY(0);
+        }
+
+
+        /* =========================
+           BACK LINK
+        ========================= */
+
+        a {
+
+            display: block;
+
+            margin-top: 25px;
+
+            color: #579cff;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        a:hover {
+
+            color: #b66cff;
+
+            text-decoration: none;
+        }
+
+
+        /* =========================
+           SECURITY MESSAGE
+        ========================= */
+
+        .security-message {
+
+            margin-top: 25px;
+
+            color: #8f99b5;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 500px) {
+
+            .container {
+
+                width: 90%;
+
+                padding: 30px 25px;
+            }
+
+            h2 {
+
+                font-size: 28px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+
+        <!-- Lock Icon -->
+
+        <div class="lock-icon">
+            🔒
+        </div>
+
+
+        <!-- Heading -->
+
+        <h2>
+            Verify OTP
+        </h2>
+
+
+        <!-- Subtitle -->
+
+        <p class="subtitle">
+            Enter the 4-digit OTP sent to your email
+        </p>
+
+
+        <!-- Error -->
+
+        {% if error %}
+
+        <p class="error">
+            {{ error }}
+        </p>
+
+        {% endif %}
+
+
+        <!-- OTP Form -->
+
+        <form method="POST">
+
+            <div class="input-box">
+
+                <input
+                    type="text"
+                    name="otp"
+                    placeholder="Enter OTP"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit">
+                🛡️ &nbsp; Verify
+            </button>
+
+        </form>
+
+
+        <!-- Back -->
+
+        <a href="/forgetpassword">
+            ← &nbsp; Back
+        </a>
+
+
+        <!-- Security -->
+
+        <div class="security-message">
+            🛡️ &nbsp; Your verification is secure
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

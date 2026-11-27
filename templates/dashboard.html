@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FakeNews Detection Dashboard</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #333;
+        }
+
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+
+            position: fixed;
+
+            width: 230px;
+
+            height: 100vh;
+
+            background: #111827;
+
+            padding: 25px 15px;
+
+            color: white;
+        }
+
+
+        .logo {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            margin-bottom: 35px;
+
+            line-height: 1.4;
+        }
+
+
+        .sidebar a {
+
+            display: block;
+
+            text-decoration: none;
+
+            color: #d1d5db;
+
+            padding: 13px 15px;
+
+            margin-bottom: 8px;
+
+            border-radius: 8px;
+
+            transition: 0.3s;
+        }
+
+
+        .sidebar a:hover,
+        .sidebar a.active {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+
+            margin-left: 230px;
+
+            padding: 25px 35px;
+        }
+
+
+        .topbar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .topbar h1 {
+
+            font-size: 26px;
+        }
+
+
+        .user-box {
+
+            background: white;
+
+            padding: 10px 18px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           LANGUAGE
+        ========================= */
+
+        .language-box {
+
+            background: white;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            margin-bottom: 25px;
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+
+        .language-box label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+
+            font-size: 17px;
+        }
+
+
+        .language-box select {
+
+            width: 100%;
+
+            padding: 11px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            background: white;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .stat-card {
+
+            background: white;
+
+            padding: 22px;
+
+            border-radius: 14px;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+
+        .stat-card h3 {
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .stat-card p {
+
+            font-size: 28px;
+
+            font-weight: bold;
+        }
+
+
+        .real-number {
+            color: #16a34a;
+        }
+
+
+        .fake-number {
+            color: #dc2626;
+        }
+
+
+        .total-number {
+            color: #2563eb;
+        }
+
+
+        .accuracy-number {
+            color: #7c3aed;
+        }
+
+
+        /* =================================================
+           CHECK NEWS + OVERALL CHART SIDE BY SIDE
+        ================================================= */
+
+        .analysis-section {
+
+            display: grid;
+
+            grid-template-columns: 1.7fr 1fr;
+
+            gap: 25px;
+
+            margin-bottom: 25px;
+
+            align-items: stretch;
+        }
+
+
+        /* =========================
+           SEARCH CARD
+        ========================= */
+
+        .search-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+
+        .search-card h2 {
+
+            margin-bottom: 18px;
+
+            font-size: 25px;
+        }
+
+
+        textarea {
+
+            width: 100%;
+
+            min-height: 190px;
+
+            resize: vertical;
+
+            padding: 14px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 15px;
+        }
+
+
+        textarea:focus,
+        input:focus,
+        select:focus {
+
+            border-color: #2563eb;
+        }
+
+
+        .url-input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 12px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 9px;
+
+            outline: none;
+
+            font-size: 15px;
+        }
+
+
+        .analyze-btn {
+
+            margin-top: 15px;
+
+            padding: 12px 25px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+        }
+
+
+        .analyze-btn:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        /* =================================================
+           OVERALL PIE / DOUGHNUT CHART
+        ================================================= */
+
+        .overall-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .overall-card h2 {
+
+            width: 100%;
+
+            text-align: center;
+
+            margin-bottom: 15px;
+
+            font-size: 21px;
+        }
+
+
+        .chart-wrapper {
+
+            position: relative;
+
+            width: 280px;
+
+            height: 280px;
+
+            margin: auto;
+        }
+
+
+        #overallChart {
+
+            width: 100% !important;
+
+            height: 100% !important;
+        }
+
+
+        /* CENTER OF CIRCLE */
+
+        .chart-center {
+
+            position: absolute;
+
+            top: 50%;
+
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            text-align: center;
+
+            pointer-events: none;
+        }
+
+
+        .chart-center .total-number {
+
+            font-size: 35px;
+
+            font-weight: bold;
+
+            color: #2563eb;
+        }
+
+
+        .chart-center .total-text {
+
+            font-size: 15px;
+
+            color: #6b7280;
+
+            margin-top: 2px;
+        }
+
+
+        /* =========================
+           CHART LEGEND
+        ========================= */
+
+        .chart-legend {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 30px;
+
+            margin-top: 15px;
+        }
+
+
+        .legend-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-size: 14px;
+        }
+
+
+        .legend-color {
+
+            width: 14px;
+
+            height: 14px;
+
+            border-radius: 3px;
+
+            display: inline-block;
+        }
+
+
+        .real-color {
+
+            background: #2563eb;
+        }
+
+
+        .fake-color {
+
+            background: #ec4899;
+        }
+
+
+        .legend-real {
+
+            color: #2563eb;
+
+            font-weight: bold;
+        }
+
+
+        .legend-fake {
+
+            color: #ec4899;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           RESULT
+        ========================= */
+
+        .result-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+
+            margin-bottom: 25px;
+        }
+
+
+        .result-card h2 {
+
+            margin-bottom: 15px;
+        }
+
+
+        .result {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            margin: 12px 0;
+        }
+
+
+        .real {
+
+            color: #16a34a;
+
+            font-weight: bold;
+        }
+
+
+        .fake {
+
+            color: #dc2626;
+
+            font-weight: bold;
+        }
+
+
+        .uncertain {
+
+            color: #f59e0b;
+
+            font-weight: bold;
+        }
+
+
+        .confidence {
+
+            font-size: 17px;
+
+            margin-top: 10px;
+        }
+
+
+        .reason {
+
+            margin-top: 12px;
+
+            color: #6b7280;
+        }
+
+
+        /* =========================
+           SEARCH HISTORY
+        ========================= */
+
+        .history-section {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+
+        .history-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+        }
+
+
+        .history-header h2 {
+
+            font-size: 22px;
+        }
+
+
+        .clear-history {
+
+            color: #1a73e8;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .clear-history:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           HISTORY ITEM
+        ========================= */
+
+        .history-item {
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 15px 5px;
+
+            border-bottom: 1px solid #eee;
+
+            position: relative;
+        }
+
+
+        .history-item:hover {
+
+            background: #f8fafc;
+
+            border-radius: 10px;
+        }
+
+
+        .history-icon {
+
+            width: 42px;
+
+            font-size: 18px;
+        }
+
+
+        .history-content {
+
+            flex: 1;
+
+            min-width: 0;
+        }
+
+
+        .history-news {
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            color: #202124;
+
+            font-size: 15px;
+        }
+
+
+        .history-info {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 5px;
+
+            font-size: 12px;
+        }
+
+
+        .history-confidence {
+
+            color: #777;
+        }
+
+
+        /* =========================
+           THREE DOT MENU
+        ========================= */
+
+        .history-menu {
+
+            position: relative;
+
+            margin-left: 10px;
+        }
+
+
+        .menu-btn {
+
+            width: 36px;
+
+            height: 36px;
+
+            border: none;
+
+            background: transparent;
+
+            border-radius: 50%;
+
+            font-size: 22px;
+
+            color: #5f6368;
+
+            cursor: pointer;
+        }
+
+
+        .menu-btn:hover {
+
+            background: #e5e7eb;
+        }
+
+
+        .menu-dropdown {
+
+            display: none;
+
+            position: absolute;
+
+            right: 0;
+
+            top: 40px;
+
+            width: 150px;
+
+            background: white;
+
+            border-radius: 9px;
+
+            box-shadow: 0 3px 15px rgba(0,0,0,0.18);
+
+            z-index: 100;
+        }
+
+
+        .menu-dropdown.show {
+
+            display: block;
+        }
+
+
+        .menu-dropdown a {
+
+            display: block;
+
+            padding: 12px 15px;
+
+            text-decoration: none;
+
+            color: #202124;
+
+            font-size: 14px;
+        }
+
+
+        .menu-dropdown a:hover {
+
+            background: #f1f3f4;
+
+            border-radius: 9px;
+        }
+
+
+        /* =========================
+           EMPTY HISTORY
+        ========================= */
+
+        .empty-history {
+
+            text-align: center;
+
+            padding: 35px;
+
+            color: #777;
+        }
+
+
+        .empty-history-icon {
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 1100px) {
+
+            .analysis-section {
+
+                grid-template-columns: 1fr;
+            }
+
+            .overall-card {
+
+                min-height: 400px;
+            }
+        }
+
+
+        @media(max-width: 900px) {
+
+            .stats {
+
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        @media(max-width: 650px) {
+
+            .sidebar {
+
+                width: 190px;
+            }
+
+
+            .main {
+
+                margin-left: 190px;
+
+                padding: 20px;
+            }
+
+
+            .stats {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .topbar {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+
+            .chart-wrapper {
+
+                width: 240px;
+
+                height: 240px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="sidebar">
+
+
+    <div class="logo">
+
+        🛡️ FakeNews<br>
+        Detection
+
+    </div>
+
+
+    <a href="/">
+
+        🏠 Home
+
+    </a>
+
+
+    <a href="/dashboard" class="active">
+
+        📊 Dashboard
+
+    </a>
+
+
+    <a href="/download_history">
+
+        📥 Reports
+
+    </a>
+
+
+    <a href="/logout">
+
+        🚪 Logout
+
+    </a>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<div class="main">
+
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+
+        <h1>
+
+            Fake News Detection Dashboard
+
+        </h1>
+
+
+        <div class="user-box">
+
+            👤 {{ user }}
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         LANGUAGE
+    ================================================= -->
+
+    <div class="language-box">
+
+
+        <label>
+
+            🌍 Select Language
+
+        </label>
+
+
+        <select id="language">
+
+
+            <option value="auto">
+
+                Auto Detect
+
+            </option>
+
+
+            <option value="en">
+
+                English
+
+            </option>
+
+
+            <option value="hi">
+
+                Hindi (हिन्दी)
+
+            </option>
+
+
+            <option value="gu">
+
+                Gujarati (ગુજરાતી)
+
+            </option>
+
+
+            <option value="mr">
+
+                Marathi (मराठी)
+
+            </option>
+
+
+            <option value="ta">
+
+                Tamil (தமிழ்)
+
+            </option>
+
+
+            <option value="te">
+
+                Telugu (తెలుగు)
+
+            </option>
+
+
+            <option value="bn">
+
+                Bengali (বাংলা)
+
+            </option>
+
+
+            <option value="kn">
+
+                Kannada (ಕನ್ನಡ)
+
+            </option>
+
+
+            <option value="ml">
+
+                Malayalam (മലയാളം)
+
+            </option>
+
+
+            <option value="pa">
+
+                Punjabi (ਪੰਜਾਬੀ)
+
+            </option>
+
+
+            <option value="ur">
+
+                Urdu (اردو)
+
+            </option>
+
+
+        </select>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         STATISTICS CARDS
+    ================================================= -->
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+            <h3>
+
+                REAL NEWS
+
+            </h3>
+
+
+            <p class="real-number">
+
+                {{ stats.real }}
+
+            </p>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <h3>
+
+                FAKE NEWS
+
+            </h3>
+
+
+            <p class="fake-number">
+
+                {{ stats.fake }}
+
+            </p>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <h3>
+
+                TOTAL SEARCHES
+
+            </h3>
+
+
+            <p class="total-number">
+
+                {{ stats.total }}
+
+            </p>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <h3>
+
+                ACCURACY
+
+            </h3>
+
+
+            <p class="accuracy-number">
+
+                {{ stats.accuracy }}%
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         CHECK NEWS + OVERALL PIE CHART
+    ================================================= -->
+
+    <div class="analysis-section">
+
+
+        <!-- =========================
+             CHECK NEWS
+        ========================= -->
+
+        <div class="search-card">
+
+
+            <h2>
+
+                🔍 Check News
+
+            </h2>
+
+
+            <form method="POST">
+
+
+                <textarea
+                    name="news_text"
+                    placeholder="Paste news text here..."
+                ></textarea>
+
+
+                <input
+                    type="text"
+                    name="news_url"
+                    class="url-input"
+                    placeholder="Paste News URL (Optional)"
+                >
+
+
+                <button
+                    type="submit"
+                    class="analyze-btn"
+                >
+
+                    🔎 Analyze News
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             OVERALL PIE CHART
+        ========================= -->
+
+        <div class="overall-card">
+
+
+            <h2>
+
+                📊 Overall Prediction
+
+            </h2>
+
+
+            <div class="chart-wrapper">
+
+
+                <canvas id="overallChart"></canvas>
+
+
+                <div class="chart-center">
+
+
+                    <div class="total-number">
+
+                        {{ stats.total }}
+
+                    </div>
+
+
+                    <div class="total-text">
+
+                        Total
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- LEGEND -->
+
+            <div class="chart-legend">
+
+
+                <div class="legend-item">
+
+
+                    <span class="legend-color real-color"></span>
+
+
+                    <span class="legend-real">
+
+                        REAL {{ stats.real }}
+
+                    </span>
+
+
+                </div>
+
+
+
+                <div class="legend-item">
+
+
+                    <span class="legend-color fake-color"></span>
+
+
+                    <span class="legend-fake">
+
+                        FAKE {{ stats.fake }}
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         PREDICTION RESULT
+    ================================================= -->
+
+    {% if result %}
+
+
+    <div class="result-card">
+
+
+        <h2>
+
+            Prediction Result
+
+        </h2>
+
+
+        <div class="result
+
+            {% if result == 'REAL' %}
+
+                real
+
+            {% elif result == 'FAKE' %}
+
+                fake
+
+            {% else %}
+
+                uncertain
+
+            {% endif %}
+
+        ">
+
+
+            {% if result == 'REAL' %}
+
+                🟢 REAL
+
+            {% elif result == 'FAKE' %}
+
+                🔴 FAKE
+
+            {% else %}
+
+                🟠 UNCERTAIN
+
+            {% endif %}
+
+
+        </div>
+
+
+        <div class="confidence">
+
+            Confidence :
+
+            <strong>
+
+                {{ confidence }}%
+
+            </strong>
+
+        </div>
+
+
+        <div class="reason">
+
+            {{ reason }}
+
+        </div>
+
+
+    </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =================================================
+         SEARCH HISTORY
+    ================================================= -->
+
+    <div class="history-section">
+
+
+        <div class="history-header">
+
+
+            <h2>
+
+                🕘 Search history
+
+            </h2>
+
+
+            {% if history %}
+
+
+            <a
+                href="/delete_history"
+                class="clear-history"
+                onclick="return confirm('Are you sure you want to clear all search history?');"
+            >
+
+                Clear all
+
+            </a>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        {% if history %}
+
+
+        <div class="history-list">
+
+
+            {% for item in history[:8] %}
+
+
+            <div class="history-item">
+
+
+                <div class="history-icon">
+
+                    🔍
+
+                </div>
+
+
+                <div class="history-content">
+
+
+                    <div class="history-news">
+
+
+                        {{ item.news[:70] }}
+
+
+                        {% if item.news|length > 70 %}
+
+                            ...
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                    <div class="history-info">
+
+
+                        <span class="
+
+                            {% if item.result == 'REAL' %}
+
+                                real
+
+                            {% elif item.result == 'FAKE' %}
+
+                                fake
+
+                            {% else %}
+
+                                uncertain
+
+                            {% endif %}
+
+                        ">
+
+
+                            {{ item.result }}
+
+
+                        </span>
+
+
+                        <span class="history-confidence">
+
+                            {{ item.confidence }}%
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- THREE DOT MENU -->
+
+                <div class="history-menu">
+
+
+                    <button
+                        type="button"
+                        class="menu-btn"
+                        onclick="toggleHistoryMenu(this)"
+                    >
+
+                        ⋮
+
+                    </button>
+
+
+                    <div class="menu-dropdown">
+
+
+                        <a
+                            href="/delete_history/{{ loop.index0 }}"
+                            onclick="return confirm('Delete this search history?');"
+                        >
+
+                            🗑️ Delete
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty-history">
+
+
+            <div class="empty-history-icon">
+
+                🔍
+
+            </div>
+
+
+            <p>
+
+                No prediction history available
+
+            </p>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   OVERALL DOUGHNUT CHART
+===================================================== */
+
+const realCount = {{ stats.real|default(0) }};
+
+const fakeCount = {{ stats.fake|default(0) }};
+
+const totalCount = {{ stats.total|default(0) }};
+
+
+const chartCanvas = document.getElementById("overallChart");
+
+
+if (chartCanvas) {
+
+
+    new Chart(chartCanvas, {
+
+
+        type: "doughnut",
+
+
+        data: {
+
+            labels: [
+
+                "Real News",
+
+                "Fake News"
+
+            ],
+
+
+            datasets: [{
+
+                data: [
+
+                    realCount,
+
+                    fakeCount
+
+                ],
+
+
+                backgroundColor: [
+
+                    "#2563eb",
+
+                    "#ec4899"
+
+                ],
+
+
+                borderColor: [
+
+                    "#ffffff",
+
+                    "#ffffff"
+
+                ],
+
+
+                borderWidth: 4,
+
+
+                hoverOffset: 8
+
+            }]
+
+        },
+
+
+        options: {
+
+
+            responsive: true,
+
+
+            maintainAspectRatio: false,
+
+
+            cutout: "65%",
+
+
+            plugins: {
+
+
+                legend: {
+
+                    display: false
+
+                },
+
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label: function(context) {
+
+
+                            const value = context.raw;
+
+
+                            let percentage = 0;
+
+
+                            if (totalCount > 0) {
+
+                                percentage =
+                                    ((value / totalCount) * 100)
+                                    .toFixed(1);
+
+                            }
+
+
+                            return context.label +
+                                ": " +
+                                value +
+                                " (" +
+                                percentage +
+                                "%)";
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+
+/* =====================================================
+   THREE DOT HISTORY MENU
+===================================================== */
+
+function toggleHistoryMenu(button) {
+
+
+    const menu =
+        button.nextElementSibling;
+
+
+    document
+        .querySelectorAll(".menu-dropdown")
+        .forEach(function(item) {
+
+
+            if (item !== menu) {
+
+                item.classList.remove("show");
+
+            }
+
+        });
+
+
+    menu.classList.toggle("show");
+
+}
+
+
+
+/* =====================================================
+   CLOSE MENU WHEN CLICKING OUTSIDE
+===================================================== */
+
+document.addEventListener("click", function(event) {
+
+
+    if (!event.target.closest(".history-menu")) {
+
+
+        document
+            .querySelectorAll(".menu-dropdown")
+            .forEach(function(menu) {
+
+                menu.classList.remove("show");
+
+            });
+
+    }
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>

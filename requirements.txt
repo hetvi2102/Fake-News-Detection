@@ -1,0 +1,11 @@
+Flask
+Flask-Mail
+transformers
+torch
+newspaper3k
+deep-translator
+lxml_html_clean
+scikit-learn
+pandas
+numpy
+gunicorn
