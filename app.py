@@ -5,7 +5,7 @@ import csv
 import io
 import os
 
-from transformers import pipeline
+import pickle
 from flask_mail import Mail, Message
 from newspaper import Article
 from deep_translator import GoogleTranslator
@@ -39,10 +39,14 @@ mail = Mail(app)
 # BART ZERO-SHOT CLASSIFIER
 # =========================================================
 
-classifier = pipeline(
-    "zero-shot-classification",
-    model="facebook/bart-large-mnli"
-)
+# LOAD MACHINE LEARNING MODEL
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+with open(os.path.join(BASE_DIR, "model.pkl"), "rb") as f:
+    model = pickle.load(f)
+
+with open(os.path.join(BASE_DIR, "vectorizer.pkl"), "rb") as f:
+    vectorizer = pickle.load(f)
 
 
 # =========================================================
@@ -419,23 +423,14 @@ def dashboard():
             # BART PREDICTION
             # -------------------------------------------------
 
-            pred = classifier(
-                translated_text,
-                candidate_labels=[
-                    "real",
-                    "fake"
-                ],
-                hypothesis_template="This news is {}."
-            )
+            input_vector = vectorizer.transform([translated_text])
+            prediction = model.predict(input_vector)[0]
 
+            probabilities = model.predict_proba(input_vector)[0]
+            classes = list(model.classes_)
 
-            labels = pred["labels"]
-            scores = pred["scores"]
-
-
-            rs = scores[labels.index("real")]
-            fs = scores[labels.index("fake")]
-
+            rs = probabilities[classes.index(1)]
+            fs = probabilities[classes.index(0)]
 
             # -------------------------------------------------
             # FAKE NEWS PATTERNS

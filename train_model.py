@@ -9,9 +9,6 @@ from sklearn.metrics import accuracy_score
 from sklearn.metrics import confusion_matrix
 from sklearn.calibration import CalibratedClassifierCV
 
-model = SGDClassifier(loss="log_loss")
-model = CalibratedClassifierCV(model)
-model.fit(X_train, y_train)
 
 print("Loading datasets...")
 
